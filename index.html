@@ -11,17 +11,18 @@
 /* VOICE  quiet, personal, a field notebook rather than a report
    IDEA   a thru-hiker's data book: one white-blazed line, entries listed by mile
    PICTURE the whole trail on shaded relief, every photo a white dot on the line
-   COLOUR relief grey, forest-green casing, blaze white, one autumn-orange accent for "you are here"
-   TYPE   Libre Franklin, tabular figures for miles
+   COLOUR basemap underneath, one red trail line with a white halo, white photo dots, red for "you are here"
+   TYPE   Libre Franklin by default (try others with ?try), tabular figures for days
    LAYOUT full-bleed map; data-book list on the left; photo opens on the right; stacks on phones */
 :root{color-scheme:light dark;
  --bg:light-dark(#e6e8e3,#1b1f1c);--panel:light-dark(#ffffff,#202522);--ink:light-dark(#1c231f,#e9ece8);
  --mute:light-dark(#6b736d,#9aa39c);--rule:light-dark(#e3e6e1,#343a36);--hover:light-dark(#f2f4f0,#2a302c);
- --forest:#24483a;--accent:#e2582c;--sel:light-dark(#fdf0ea,#3a2a22)}
+ --forest:#24483a;--trail:#c8322b;--accent:#c8322b;--sel:light-dark(#fbeceb,#3a2422);
+ --body-font:"Libre Franklin",system-ui,sans-serif;--head-font:"Libre Franklin",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 "Libre Franklin",system-ui,sans-serif;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body-font);overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #map{position:fixed;inset:0;touch-action:none;cursor:grab}
@@ -32,9 +33,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #side{position:fixed;left:14px;top:14px;bottom:14px;width:350px;background:var(--panel);border-radius:10px;
  box-shadow:0 2px 14px rgb(0 0 0/.14);display:flex;flex-direction:column;z-index:3;overflow:hidden}
 #side header{padding:16px 18px 12px;border-bottom:1px solid var(--rule)}
+h1,.state,summary{font-family:var(--head-font)}
 h1{font-size:17px;font-weight:600;line-height:1.25;margin:0;letter-spacing:-.005em}
 .by{color:var(--mute);font-size:13px;margin-top:2px}
 .ctrls{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.chips button{height:28px;padding:0 8px;font-size:12px;font-weight:500;border:1px solid var(--rule);border-radius:999px;letter-spacing:.02em}
+.chips button:hover{background:var(--hover)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
 .seg button,.btn{height:32px;padding:0 11px;font-size:13px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
@@ -87,6 +93,13 @@ summary span{font-weight:400;color:var(--mute)}
 #zoom{position:fixed;right:14px;bottom:30px;z-index:2;display:flex;flex-direction:column;background:var(--panel);border-radius:8px;box-shadow:0 1px 6px rgb(0 0 0/.15)}
 #zoom button{width:40px;height:40px;font-size:20px}
 #view.open~#zoom{right:490px}
+#trybox{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:14px;background:var(--panel);border-radius:10px;box-shadow:0 2px 14px rgb(0 0 0/.2);
+ padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;font-size:12px;max-width:min(720px,calc(100vw - 28px))}
+#trybox b{width:100%;font-size:13px}
+#trybox label{display:flex;flex-direction:column;gap:2px;color:var(--mute)}
+#trybox select{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;height:30px;padding:0 6px}
+#tpick{width:100%;color:var(--mute)}
+@media(max-width:760px){#trybox{top:8px;bottom:auto}}
 
 @media(max-width:760px){
  #map{bottom:auto;height:44vh}
@@ -97,6 +110,8 @@ summary span{font-weight:400;color:var(--mute)}
  #attr{bottom:auto;top:calc(44vh - 22px)}
  .media img,.media video{max-height:34vh}
  .vtxt{padding:12px 16px 18px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+ .chips button{flex:none}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -106,13 +121,14 @@ summary span{font-weight:400;color:var(--mute)}
 
 <aside id="side">
  <header>
-  <h1>Appalachian Trail, southbound 2025</h1>
+  <h1>Appalachian Trail, Southbound 2025</h1>
   <div class="by">Heidi Kline · Katahdin to Springer · <span id="count" class="num"></span></div>
   <div class="ctrls">
    <button class="btn" id="walk" aria-pressed="false">▶ Walk the trail</button>
    <button class="btn" id="rand">Random</button>
    <button class="btn" id="aboutb">About</button>
   </div>
+  <div class="chips" id="chips" role="group" aria-label="Jump to a state"></div>
   <input id="q" type="search" placeholder="Search captions, places, people" aria-label="Search photos">
  </header>
  <div id="list" role="list"></div>
@@ -139,20 +155,32 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmtDate=d=>{const [y,m,dd]=d.split('-');return MONTHS[+m-1]+' '+(+dd)+', '+y};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TRAIL='#c8322b'; // trail line colour
 
 /* ---------- tiny slippy map ---------- */
 /* ===== BASEMAP SETTINGS: paste your Mapbox public token (starts with pk.) and style URL here ===== */
 const MAPBOX_TOKEN='pk.eyJ1IjoiaGVpZGlrbGluZSIsImEiOiJjbXg2c2hueWEwMXoyMnhvd3Ntenhzb3ZmIn0.-K74yEpsiCuhKuc_qp9rgg';
 const MAPBOX_STYLE='mapbox://styles/mapbox/outdoors-v12';
 /* ============================================================================================== */
-const mbStyle=MAPBOX_STYLE.replace('mapbox://styles/','');
-const TILES=MAPBOX_TOKEN?{
- base:{url:`https://api.mapbox.com/styles/v1/${mbStyle}/tiles/256/{z}/{x}/{y}@2x?access_token=${MAPBOX_TOKEN}`,max:22,min:0}
-}:{
- relief:{url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',max:13,min:0},
- labels:{url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',max:16,min:6,alpha:.9}
+const MB_ATTR='<a href="https://www.mapbox.com/about/maps/">© Mapbox</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> <a href="https://www.mapbox.com/map-feedback/"><b>Improve this map</b></a>';
+const mb=style=>({layers:{base:{url:`https://api.mapbox.com/styles/v1/${style.replace('mapbox://styles/','')}/tiles/256/{z}/{x}/{y}@2x?access_token=${MAPBOX_TOKEN}`,max:22,min:0}},attr:MB_ATTR});
+const esri=(svc,max,ref,attr)=>({layers:Object.assign({base:{url:`https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/{z}/{y}/{x}`,max,min:0}},
+ ref?{labels:{url:`https://server.arcgisonline.com/ArcGIS/rest/services/${ref}/MapServer/tile/{z}/{y}/{x}`,max:16,min:6,alpha:.9}}:{}),attr:attr||'Basemap © Esri and contributors'});
+// Basemaps you can try with ?try at the end of the site address
+const BASEMAPS={
+ 'mapbox':        {name:'Mapbox Outdoors (current)',make:()=>mb(MAPBOX_STYLE),mb:1},
+ 'mapbox-light':  {name:'Mapbox Light',make:()=>mb('mapbox/light-v11'),mb:1},
+ 'mapbox-dark':   {name:'Mapbox Dark',make:()=>mb('mapbox/dark-v11'),mb:1},
+ 'mapbox-streets':{name:'Mapbox Streets',make:()=>mb('mapbox/streets-v12'),mb:1},
+ 'mapbox-sat':    {name:'Mapbox Satellite',make:()=>mb('mapbox/satellite-v9'),mb:1},
+ 'mapbox-satlab': {name:'Mapbox Satellite + labels',make:()=>mb('mapbox/satellite-streets-v12'),mb:1},
+ 'esri-relief':   {name:'Esri Shaded Relief',make:()=>esri('World_Shaded_Relief',13,'Canvas/World_Light_Gray_Reference','Basemap © Esri, USGS, NOAA')},
+ 'esri-topo':     {name:'Esri Topographic',make:()=>esri('World_Topo_Map',19)},
+ 'esri-gray':     {name:'Esri Light Gray',make:()=>esri('Canvas/World_Light_Gray_Base',16,'Canvas/World_Light_Gray_Reference')},
+ 'esri-darkgray': {name:'Esri Dark Gray',make:()=>esri('Canvas/World_Dark_Gray_Base',16,'Canvas/World_Dark_Gray_Reference')},
+ 'esri-imagery':  {name:'Esri Imagery',make:()=>esri('World_Imagery',19,null,'Imagery © Esri, Maxar, Earthstar Geographics')}
 };
-const ATTR_TILES=MAPBOX_TOKEN?'<a href="https://www.mapbox.com/about/maps/">© Mapbox</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> <a href="https://www.mapbox.com/map-feedback/"><b>Improve this map</b></a>':'Basemap © Esri, USGS, NOAA';
+let BM=BASEMAPS[MAPBOX_TOKEN?'mapbox':'esri-relief'].make(),TILES=BM.layers,ATTR_TILES=BM.attr;
 const mapEl=$('#map'),cv=mapEl.querySelector('canvas'),ctx=cv.getContext('2d');
 let W=0,H=0,dpr=1,cx=.5,cy=.5,z=5,tilesOK=true,tileErrors=0,tileLoads=0,raf=0;
 const cache=new Map();
@@ -189,19 +217,19 @@ function render(){
  if(trail.length){
   ctx.lineJoin='round';ctx.lineCap='round';
   const path=(a,b)=>{ctx.beginPath();for(let i=a;i<b;i++){const [x,y]=toScreen(trail[i][0],trail[i][1]);i>a?ctx.lineTo(x,y):ctx.moveTo(x,y)}};
-  const cw=z>9?6:z>6?4.5:3.4,iw=z>9?2.5:z>6?1.6:1.2;
-  path(doneIdx,trail.length);ctx.setLineDash([2,5]);ctx.strokeStyle='rgba(36,72,58,.55)';ctx.lineWidth=iw+.6;ctx.stroke();ctx.setLineDash([]);
-  path(0,doneIdx+1);ctx.strokeStyle='#24483a';ctx.lineWidth=cw;ctx.stroke();ctx.strokeStyle='#ffffff';ctx.lineWidth=iw;ctx.stroke();
+  const cw=z>9?6:z>6?4.5:3.6,iw=z>9?2.5:z>6?1.6:1.2;
+  path(doneIdx,trail.length);ctx.setLineDash([2,5]);ctx.strokeStyle='rgba(200,50,43,.6)';ctx.lineWidth=iw+.6;ctx.stroke();ctx.setLineDash([]);
+  path(0,doneIdx+1);ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=cw+1;ctx.stroke();ctx.strokeStyle=TRAIL;ctx.lineWidth=cw-1.2;ctx.stroke();
  }
  if(!tilesOK) stateLabels();
  // photo points
  const r=z>9?5:z>7?4:z>5.5?3.2:2.5;
  ctx.lineWidth=1.3;
  shown.forEach(i=>{if(i===cur)return;const p=pts[i];const [x,y]=toScreen(p.wx,p.wy);if(x<-10||y<-10||x>W+10||y>H+10)return;
-  ctx.fillStyle=i===hoverI?'#e2582c':'#ffffff';ctx.strokeStyle='#24483a';ctx.beginPath();ctx.arc(x,y,i===hoverI?r+1.5:r,0,7);ctx.fill();ctx.stroke()});
+  ctx.fillStyle=i===hoverI?TRAIL:'#ffffff';ctx.strokeStyle='#7d1d18';ctx.beginPath();ctx.arc(x,y,i===hoverI?r+1.5:r,0,7);ctx.fill();ctx.stroke()});
  if(cur>=0){const p=pts[cur];const [x,y]=toScreen(p.wx,p.wy);
-  ctx.fillStyle='rgba(226,88,44,.22)';ctx.beginPath();ctx.arc(x,y,16,0,7);ctx.fill();
-  ctx.fillStyle='#e2582c';ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,7.5,0,7);ctx.fill();ctx.stroke()}
+  ctx.fillStyle='rgba(200,50,43,.22)';ctx.beginPath();ctx.arc(x,y,16,0,7);ctx.fill();
+  ctx.fillStyle=TRAIL;ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,7.5,0,7);ctx.fill();ctx.stroke()}
 }
 let stateMid={};
 function stateLabels(){
@@ -257,7 +285,40 @@ function hover(e){if(e.pointerType==='touch')return;const i=hit(e);const tip=$('
  mapEl.style.cursor='pointer';const it=items[i];
  tip.innerHTML=`<img src="${esc(it.th)}" alt=""><div>${it.t?esc(it.t):'Day '+it.d} <span class="num" style="color:var(--mute)">· Day ${it.d}</span></div>`;
  tip.style.display='block';tip.style.left=Math.min(innerWidth-180,e.clientX+14)+'px';tip.style.top=Math.max(8,e.clientY-150)+'px'}
+function setBasemap(k){const b=BASEMAPS[k];if(!b||(b.mb&&!MAPBOX_TOKEN))return;BM=b.make();TILES=BM.layers;ATTR_TILES=BM.attr;
+ cache.clear();tilesOK=true;tileErrors=0;tileLoads=0;setAttr();draw()}
 function setAttr(){$('#attr').innerHTML=(tilesOK?ATTR_TILES+' · ':'')+(provisional?'Trail line approximate':'Trail line © Appalachian Trail Conservancy / NPS')}
+
+/* ---------- style try-out panel: add ?try to the site address to show it ---------- */
+const FONTS={
+ 'franklin':{name:'Libre Franklin (current)',q:'Libre+Franklin:wght@400;500;600',body:'"Libre Franklin"'},
+ 'inter':{name:'Inter',q:'Inter:wght@400;500;600',body:'"Inter"'},
+ 'plex':{name:'IBM Plex Sans',q:'IBM+Plex+Sans:wght@400;500;600',body:'"IBM Plex Sans"'},
+ 'worksans':{name:'Work Sans',q:'Work+Sans:wght@400;500;600',body:'"Work Sans"'},
+ 'grotesk':{name:'Space Grotesk',q:'Space+Grotesk:wght@400;500;600',body:'"Space Grotesk"'},
+ 'newsreader':{name:'Newsreader (serif)',q:'Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600',body:'"Newsreader"'},
+ 'fraunces':{name:'Fraunces titles + Franklin text',q:'Fraunces:opsz,wght@9..144,500;9..144,600',head:'"Fraunces"',body:'"Libre Franklin"'},
+ 'mono':{name:'IBM Plex Mono (field notes)',q:'IBM+Plex+Mono:wght@400;500;600',body:'"IBM Plex Mono"'}
+};
+function setFont(k){const f=FONTS[k];if(!f)return;
+ if(!document.querySelector(`link[data-font="${k}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.dataset.font=k;l.href=`https://fonts.googleapis.com/css2?family=${f.q}&display=swap`;document.head.appendChild(l)}
+ const st=document.documentElement.style;st.setProperty('--body-font',f.body+',system-ui,sans-serif');st.setProperty('--head-font',(f.head||f.body)+',system-ui,sans-serif')}
+function setTheme(k){if(k==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=k;draw()}
+if(/[?&]try\b/.test(location.search)){
+ const P=document.createElement('div');P.id='trybox';
+ const opt=o=>Object.entries(o).filter(([k,v])=>!(v.mb&&!MAPBOX_TOKEN)).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');
+ P.innerHTML=`<b>Try a look</b>
+  <label>Basemap<select id="tbm">${opt(BASEMAPS)}</select></label>
+  <label>Font<select id="tfont">${opt(FONTS)}</select></label>
+  <label>Theme<select id="ttheme"><option value="auto">Match my device</option><option value="light">Always light</option><option value="dark">Always dark</option></select></label>
+  <div id="tpick"></div>`;
+ document.body.appendChild(P);
+ if(!MAPBOX_TOKEN)$('#tbm').value='esri-relief';
+ const sync=()=>{$('#tpick').textContent=`Your picks: ${$('#tbm').selectedOptions[0].text} · ${$('#tfont').selectedOptions[0].text} · ${$('#ttheme').selectedOptions[0].text}`};
+ $('#tbm').onchange=e=>{setBasemap(e.target.value);sync()};
+ $('#tfont').onchange=e=>{setFont(e.target.value);sync()};
+ $('#ttheme').onchange=e=>{setTheme(e.target.value);sync()};
+ sync()}
 
 /* ---------- content ---------- */
 let items=[],stateRange={},intro='',order=[],shown=[],dir=1,provisional=true,doneIdx=0;
@@ -277,7 +338,7 @@ function markCurrent(){list.querySelectorAll('[aria-current]').forEach(r=>r.remo
 function pos(i){return shown.indexOf(i)}
 function firstOfState(i){const k=pos(i);return k>=0&&(k===0||items[shown[k-1]].st!==items[i].st)}
 function select(i,opt={}){
- cur=i;const it=items[i];markCurrent();
+ cur=i;const it=items[i];markCurrent();markChip(it.st);
  const r=$('#r'+i);if(r)r.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
  const v=$('#view');const wasOpen=v.classList.contains('open');v.classList.add('open');
  $('#where').textContent=`${pos(i)+1} of ${shown.length}`;
@@ -290,8 +351,16 @@ function select(i,opt={}){
  if(!wasOpen&&innerWidth>760) requestAnimationFrame(()=>go(p,opt));else go(p,opt);
  const h='#'+it.id.replace(/_/g,'-');if(location.hash!==h)history.replaceState(null,'',h)}
 function go(p,opt){const zz=opt.pan?z:Math.max(z,10.5);const [x,y]=centerFor(p.wx,p.wy,zz);flyTo({x,y,z:zz},opt.pan?500:undefined)}
+const ABBR={'Maine':'ME','New Hampshire':'NH','Vermont':'VT','Massachusetts':'MA','Connecticut':'CT','New York':'NY','New Jersey':'NJ','Pennsylvania':'PA','Maryland':'MD','West Virginia':'WV','Virginia':'VA','North Carolina / Tennessee':'NC / TN','Georgia':'GA'};
+function buildChips(){const sts=[];items.forEach(it=>{if(!sts.includes(it.st))sts.push(it.st)});
+ $('#chips').innerHTML=sts.map(st=>`<button data-state="${esc(st)}" title="${esc(st)}" aria-label="${esc(st)}" aria-pressed="false">${esc(ABBR[st]||st)}</button>`).join('')}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if($('#q').value){$('#q').value='';rowsHTML()}
+ showState(b.dataset.state);const h=[...list.querySelectorAll('.state')].find(x=>x.dataset.state===b.dataset.state);
+ const r=h&&h.nextElementSibling;if(r)list.scrollTo({top:r.offsetTop-h.offsetHeight-list.offsetTop,behavior:reduce?'auto':'smooth'})});
+function markChip(st){$('#chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.state===st)))}
 function showState(st){
- stopWalk();$('#view').classList.remove('open');cur=-1;markCurrent();
+ stopWalk();markChip(st);$('#view').classList.remove('open');cur=-1;markCurrent();
  const idx=shown.filter(i=>items[i].st===st);
  if(idx.length){const xs=idx.map(i=>pts[i].wx),ys=idx.map(i=>pts[i].wy);requestAnimationFrame(()=>flyTo(fit([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],11)))}
  history.replaceState(null,'',location.pathname+location.search)}
@@ -347,7 +416,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('trail.json').then(r=>r.
  $('#count').textContent=items.length+' photos';setAttr();
  resize();
  const xs=trail.map(p=>p[0]),ys=trail.map(p=>p[1]);const f=fit([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]);cx=f.x;cy=f.y;z=f.z;
- setDir(1);
+ setDir(1);buildChips();
  const h=location.hash.slice(1);const i=items.findIndex(it=>it.id.replace(/_/g,'-')===h);if(i>=0)select(i);
  draw();
 }).catch(err=>{list.innerHTML='<div class="empty">Could not load the trail data.</div>';console.error(err)});
