@@ -367,9 +367,7 @@ function showState(st){
  history.replaceState(null,'',location.pathname+location.search)}
 function about(){
  stopWalk();cur=-1;markCurrent();$('#view').classList.add('open');$('#where').textContent='About';
- $('#vbody').innerHTML=`<div class="vtxt about"><h1>About this map</h1><p class="essay" style="margin-top:10px">${esc(intro)}</p>
- <p>Every white dot on the line is a photo, placed where I took it. Pick one on the map or in the list, use the arrow keys to walk from photo to photo, or press <b>Walk the trail</b> and let it play.</p>
- <p class="meta">${items.length} photos and videos, Katahdin to Springer.</p></div>`;
+ $('#vbody').innerHTML=`<div class="vtxt about"><h1>About this map</h1><p class="essay" style="margin-top:10px">${esc(intro)}</p></div>`;
  history.replaceState(null,'',location.pathname+location.search)}
 function close(){stopWalk();$('#view').classList.remove('open');cur=-1;markCurrent();draw();history.replaceState(null,'',location.pathname+location.search)}
 function step(d){if(!shown.length)return;let k=pos(cur);k=k<0?(d>0?0:shown.length-1):(k+d+shown.length)%shown.length;select(shown[k])}
