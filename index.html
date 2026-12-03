@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 /* VOICE  quiet, personal, a field notebook rather than a report
    IDEA   a thru-hiker's data book: one white-blazed line, entries listed by mile
    PICTURE the whole trail on shaded relief, every photo a white dot on the line
-   COLOUR basemap underneath, one red trail line with a white halo, white photo dots, red for "you are here"
+   COLOUR satellite imagery underneath, always light theme, one red trail line with a white halo, white photo dots, red for "you are here"
    TYPE   Libre Franklin by default (try others with ?try), tabular figures for days
    LAYOUT full-bleed map; data-book list on the left; photo opens on the right; stacks on phones */
 :root{color-scheme:light dark;
@@ -125,7 +125,6 @@ summary span{font-weight:400;color:var(--mute)}
   <div class="by">Heidi Kline · Katahdin to Springer · <span id="count" class="num"></span></div>
   <div class="ctrls">
    <button class="btn" id="walk" aria-pressed="false">▶ Walk the trail</button>
-   <button class="btn" id="rand">Random</button>
    <button class="btn" id="aboutb">About</button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Jump to a state"></div>
@@ -180,7 +179,8 @@ const BASEMAPS={
  'esri-darkgray': {name:'Esri Dark Gray',make:()=>esri('Canvas/World_Dark_Gray_Base',16,'Canvas/World_Dark_Gray_Reference')},
  'esri-imagery':  {name:'Esri Imagery',make:()=>esri('World_Imagery',19,null,'Imagery © Esri, Maxar, Earthstar Geographics')}
 };
-let BM=BASEMAPS[MAPBOX_TOKEN?'mapbox':'esri-relief'].make(),TILES=BM.layers,ATTR_TILES=BM.attr;
+const DEFAULT_BASEMAP='esri-imagery'; // any key from the list above
+let BM=BASEMAPS[DEFAULT_BASEMAP].make(),TILES=BM.layers,ATTR_TILES=BM.attr;
 const mapEl=$('#map'),cv=mapEl.querySelector('canvas'),ctx=cv.getContext('2d');
 let W=0,H=0,dpr=1,cx=.5,cy=.5,z=5,tilesOK=true,tileErrors=0,tileLoads=0,raf=0;
 const cache=new Map();
@@ -283,7 +283,7 @@ function hover(e){if(e.pointerType==='touch')return;const i=hit(e);const tip=$('
  if(i!==hoverI){hoverI=i;draw()}
  if(i<0){tip.style.display='none';mapEl.style.cursor='';return}
  mapEl.style.cursor='pointer';const it=items[i];
- tip.innerHTML=`<img src="${esc(it.th)}" alt=""><div>${it.t?esc(it.t):'Day '+it.d} <span class="num" style="color:var(--mute)">· Day ${it.d}</span></div>`;
+ tip.innerHTML=`<img src="${esc(it.th)}" alt=""><div>${it.t?esc(it.t)+' <span class="num" style="color:var(--mute)">· Day '+it.d+'</span>':'<span class="num">Day '+it.d+'</span>'}</div>`;
  tip.style.display='block';tip.style.left=Math.min(innerWidth-180,e.clientX+14)+'px';tip.style.top=Math.max(8,e.clientY-150)+'px'}
 function setBasemap(k){const b=BASEMAPS[k];if(!b||(b.mb&&!MAPBOX_TOKEN))return;BM=b.make();TILES=BM.layers;ATTR_TILES=BM.attr;
  cache.clear();tilesOK=true;tileErrors=0;tileLoads=0;setAttr();draw()}
@@ -313,7 +313,7 @@ if(/[?&]try\b/.test(location.search)){
   <label>Theme<select id="ttheme"><option value="auto">Match my device</option><option value="light">Always light</option><option value="dark">Always dark</option></select></label>
   <div id="tpick"></div>`;
  document.body.appendChild(P);
- if(!MAPBOX_TOKEN)$('#tbm').value='esri-relief';
+ $('#tbm').value=DEFAULT_BASEMAP;$('#ttheme').value=document.documentElement.dataset.theme||'auto';
  const sync=()=>{$('#tpick').textContent=`Your picks: ${$('#tbm').selectedOptions[0].text} · ${$('#tfont').selectedOptions[0].text} · ${$('#ttheme').selectedOptions[0].text}`};
  $('#tbm').onchange=e=>{setBasemap(e.target.value);sync()};
  $('#tfont').onchange=e=>{setFont(e.target.value);sync()};
@@ -330,7 +330,7 @@ function rowsHTML(){
  let html='',last='';
  shown.forEach(i=>{const it=items[i];
   if(it.st!==last){last=it.st;html+=`<button class="state" data-state="${esc(it.st)}">${esc(it.st)} <span>${esc(stateRange[it.st]||'')}</span></button>`}
-  html+=`<button class="row" role="listitem" data-i="${i}" id="r${i}"><span class="mi num">Day ${it.d}</span><img loading="lazy" src="${esc(it.th)}" alt=""><span><span class="tt${it.t?'':' un'}">${it.t?esc(it.t):'Untitled'}${it.k==='v'?' ▷':''}</span><span class="dy num">${fmtDate(it.dt).replace(/, \d+$/,'')}</span></span></button>`});
+  html+=`<button class="row" role="listitem" data-i="${i}" id="r${i}"><span class="mi num">Day ${it.d}</span><img loading="lazy" src="${esc(it.th)}" alt=""><span>${it.t||it.k==='v'?`<span class="tt">${it.t?esc(it.t):''}${it.k==='v'?(it.t?' ▷':'▷'):''}</span>`:''}<span class="dy num">${fmtDate(it.dt).replace(/, \d+$/,'')}</span></span></button>`});
  list.innerHTML=html;markCurrent();draw()}
 list.addEventListener('click',e=>{const r=e.target.closest('.row');if(r){stopWalk();select(+r.dataset.i);return}
  const s=e.target.closest('.state');if(s){stopWalk();showState(s.dataset.state)}});
@@ -345,7 +345,7 @@ function select(i,opt={}){
  const media=it.k==='v'?`<video src="${esc(it.vid)}" poster="${esc(it.img)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(it.img)}" alt="${esc(it.t||'Photo from day '+it.d)}">`;
  $('#vbody').innerHTML=`<div class="media">${media}</div><div class="vtxt">
   <div class="meta num"><b>Day ${it.d}</b> · ${fmtDate(it.dt)} · ${esc(it.st)}</div>
-  ${it.cap?`<p class="cap">${esc(it.cap)}</p>`:'<p class="cap un">No caption</p>'}</div>`;
+  ${it.cap?`<p class="cap">${esc(it.cap)}</p>`:''}</div>`;
  $('#vbody').scrollTop=0;
  const p=pts[i];
  if(!wasOpen&&innerWidth>760) requestAnimationFrame(()=>go(p,opt));else go(p,opt);
@@ -373,7 +373,6 @@ function about(){
 function close(){stopWalk();$('#view').classList.remove('open');cur=-1;markCurrent();draw();history.replaceState(null,'',location.pathname+location.search)}
 function step(d){if(!shown.length)return;let k=pos(cur);k=k<0?(d>0?0:shown.length-1):(k+d+shown.length)%shown.length;select(shown[k])}
 $('#prev').onclick=()=>{stopWalk();step(-1)};$('#next').onclick=()=>{stopWalk();step(1)};$('#close').onclick=close;
-$('#rand').onclick=()=>{stopWalk();select(shown[Math.floor(Math.random()*shown.length)])};
 $('#aboutb').onclick=about;
 $('#q').addEventListener('input',()=>{rowsHTML()});
 function setDir(d){dir=d;
