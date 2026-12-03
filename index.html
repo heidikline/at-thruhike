@@ -163,8 +163,8 @@ const MAPBOX_STYLE='mapbox://styles/mapbox/outdoors-v12';
 /* ============================================================================================== */
 const MB_ATTR='<a href="https://www.mapbox.com/about/maps/">© Mapbox</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> <a href="https://www.mapbox.com/map-feedback/"><b>Improve this map</b></a>';
 const mb=style=>({layers:{base:{url:`https://api.mapbox.com/styles/v1/${style.replace('mapbox://styles/','')}/tiles/256/{z}/{x}/{y}@2x?access_token=${MAPBOX_TOKEN}`,max:22,min:0}},attr:MB_ATTR});
-const esri=(svc,max,ref,attr)=>({layers:Object.assign({base:{url:`https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/{z}/{y}/{x}`,max,min:0}},
- ref?{labels:{url:`https://server.arcgisonline.com/ArcGIS/rest/services/${ref}/MapServer/tile/{z}/{y}/{x}`,max:16,min:6,alpha:.9}}:{}),attr:attr||'Basemap © Esri and contributors'});
+const esri=(svc,max,ref,attr,refMin=6)=>({layers:Object.assign({base:{url:`https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/{z}/{y}/{x}`,max,min:0}},
+ ref?{labels:{url:`https://server.arcgisonline.com/ArcGIS/rest/services/${ref}/MapServer/tile/{z}/{y}/{x}`,max:ref.startsWith('Reference/')?19:16,min:refMin,alpha:.9}}:{}),attr:attr||'Basemap © Esri and contributors'});
 // Basemaps you can try with ?try at the end of the site address
 const BASEMAPS={
  'mapbox':        {name:'Mapbox Outdoors (current)',make:()=>mb(MAPBOX_STYLE),mb:1},
@@ -177,9 +177,10 @@ const BASEMAPS={
  'esri-topo':     {name:'Esri Topographic',make:()=>esri('World_Topo_Map',19)},
  'esri-gray':     {name:'Esri Light Gray',make:()=>esri('Canvas/World_Light_Gray_Base',16,'Canvas/World_Light_Gray_Reference')},
  'esri-darkgray': {name:'Esri Dark Gray',make:()=>esri('Canvas/World_Dark_Gray_Base',16,'Canvas/World_Dark_Gray_Reference')},
- 'esri-imagery':  {name:'Esri Imagery',make:()=>esri('World_Imagery',19,null,'Imagery © Esri, Maxar, Earthstar Geographics')}
+ 'esri-imagery':  {name:'Esri Imagery',make:()=>esri('World_Imagery',19,null,'Imagery © Esri, Maxar, Earthstar Geographics')},
+ 'esri-hybrid':   {name:'Esri Imagery + place names',make:()=>esri('World_Imagery',19,'Reference/World_Boundaries_and_Places','Imagery © Esri, Maxar, Earthstar Geographics · Labels © Esri',0)}
 };
-const DEFAULT_BASEMAP='esri-imagery'; // any key from the list above
+const DEFAULT_BASEMAP='esri-hybrid'; // any key from the list above
 let BM=BASEMAPS[DEFAULT_BASEMAP].make(),TILES=BM.layers,ATTR_TILES=BM.attr;
 const mapEl=$('#map'),cv=mapEl.querySelector('canvas'),ctx=cv.getContext('2d');
 let W=0,H=0,dpr=1,cx=.5,cy=.5,z=5,tilesOK=true,tileErrors=0,tileLoads=0,raf=0;
