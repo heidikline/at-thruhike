@@ -1,14 +1,6 @@
 Appalachian Trail, southbound 2025: photo map
 =============================================
 
-To put it online (free, about two minutes):
-  Netlify Drop: go to https://app.netlify.com/drop and drag this whole
-  "at-photo-map" folder onto the page. Sign in to keep the site and pick a name.
-  (GitHub Pages works too: upload the folder's contents to a repository and
-  turn on Pages in its settings.)
-
-To show it inside your ArcGIS StoryMap, add an Embed block with the site's URL.
-
 Changing captions (no code)
   Captions live in captions.csv: one row per photo, with the columns
   Photo file, State, Date, Caption, Remove.
