@@ -6,7 +6,7 @@ IMG_8849.JPG,Maine,7/6/2025,Snapped a few pictures and hurried down. We were wor
 IMG_8852.JPG,Maine,7/6/2025,"At the northern terminus of the AT, the official start of my thru-hike! The climb up Katahdin was tough and exhilirating.",FALSE
 IMG_8874.JPG,Maine,7/7/2025,"""Big Niagara Falls"" on Day 2.",FALSE
 IMG_8881.JPG,Maine,7/7/2025,Entering the 100 mile wilderness.,FALSE
-IMG_8884.JPG,Maine,7/7/2025,Staircase of roots.,FALSE
+IMG_8884.JPG,Maine,7/7/2025,,FALSE
 IMG_8939.JPG,Maine,7/12/2025,Day 7 of our hike on White Cap mountain. This is the first big climb after Katahdin.,FALSE
 IMG_0728.JPG,Maine,7/12/2025,With our new friends on White Cap Mountain. We met Sunshine and Snackzilla on Katahdin on the very first day of our hike. I ended up hiking almost the entire trail with them! <3,FALSE
 IMG_8959.JPG,Maine,7/13/2025,Day 8! Overlooking one of the many beautiful lakes in the hundred mile wilderness.,FALSE
@@ -18,25 +18,25 @@ IMG_9001.JPG,Maine,7/18/2025,Crossing the Kennebec river! This canoe ferry is pa
 IMG_9008.JPG,Maine,7/18/2025,"The canoe operator taught us how to do a loon call, which we continued to do for the rest of the trail.",FALSE
 IMG_9014.JPG,Maine,7/18/2025,A man named Tim Harrison owns and operates this hunting and fishing camp in the Maine wilderness. He also feeds hikers breakfast -- you just have to visit him the night before and let him know you're coming.,FALSE
 IMG_9025.JPG,Maine,7/19/2025,"Breakfast at Tim Harrison's! A huge plate of berry pancakes with sausage, eggs, orange juice, and coffee.",FALSE
-IMG_9030.JPG,Maine,7/19/2025,One delightful boardwalk.,FALSE
+IMG_9030.JPG,Maine,7/19/2025,,FALSE
 IMG_9054.JPG,Maine,7/20/2025,In my loaner clothes at the Hostel of Maine.,FALSE
 IMG_9056.JPG,Maine,7/21/2025,"Back on trail after my second zero (a full day off with zero miles hiked). This is a view from the Bigelow Mountains, which was one of my favorite sections of trail.",FALSE
-IMG_9061.JPG,Maine,7/21/2025,Cutie mushroom!,FALSE
+IMG_9061.JPG,Maine,7/21/2025,,FALSE
 IMG_9071.JPG,Maine,7/21/2025,Myron Avery Peak of Mt. Bigelow.,FALSE
-IMG_9078.JPG,Maine,7/21/2025,Another Bigelows view featuring Proxy.,FALSE
+IMG_9078.JPG,Maine,7/21/2025,,FALSE
 IMG_9083.JPG,Maine,7/22/2025,Snackzilla with Sunshine's gatorade in a cold soak jar (long story),FALSE
 IMG_9100.MOV,Maine,7/24/2025,,FALSE
 IMG_9103.JPG,Maine,7/24/2025,The Horn of Saddleback Mountain,FALSE
 IMG_9115.JPG,Maine,7/24/2025,,FALSE
 IMG_9118.JPG,Maine,7/24/2025,Happy hiker!,FALSE
 IMG_9121.JPG,Maine,7/24/2025,Alpine zone on Saddleback Mountain,FALSE
-IMG_0662.JPG,Maine,7/24/2025,"Proxy caught a ride into town and brought back burgers and drinks! This is also where we met some dear fellow SOBOs, Bossbae and Birdcall, for the first time.",FALSE
+IMG_0662.JPG,Maine,7/24/2025,"Proxy caught a ride into town and brought back burgers and drinks! This is also where we met some wonderful fellow SOBOs, Bossbae and Birdcall, for the first time.",FALSE
 IMG_9135.JPG,Maine,7/26/2025,,FALSE
 IMG_9137.JPG,Maine,7/26/2025,Sunset snack,FALSE
 IMG_9142.JPG,Maine,7/27/2025,One of many tuna abominations.,FALSE
 IMG_9151.JPG,Maine,7/28/2025,,FALSE
 IMG_9164.JPG,Maine,7/29/2025,Baldpate Mountain,FALSE
-IMG_9167.JPG,Maine,7/29/2025,Baldpate Mountain,FALSE
+IMG_9167.JPG,Maine,7/29/2025,,FALSE
 IMG_0655.JPG,Maine,7/29/2025,"First time getting trail magic! Johnny Shofar treated us to eggs, sodas, chips, and a long blast of his shofar.",FALSE
 IMG_9189.JPG,Maine,7/30/2025,Snackzilla and Sunshine -- heading into Mahoosuc Notch.,FALSE
 IMG_9196.MOV,Maine,7/31/2025,"Mahoosuc Notch. A mile of ""hiking"" that's really more like climbing through a big boulder field.",FALSE
@@ -44,7 +44,7 @@ IMG_9207.JPG,New Hampshire,7/31/2025,Mount Success,FALSE
 IMG_9211.JPG,New Hampshire,8/1/2025,A bit of road walking.,FALSE
 IMG_9215.JPG,New Hampshire,8/1/2025,One of about 4 plates I ate at a Chinese buffet in Gorham. Hiker hunger was kicking in at this point!,FALSE
 IMG_9216.JPG,New Hampshire,8/1/2025,"When I stayed at the Barn Hostel the owner, Paul, was getting ready to sell it. He's a character and is known for picking up hikers from the trail in his 1986 Cadillac.",FALSE
-IMG_9223.JPG,New Hampshire,8/2/2025,The bunk room at Libby House.,FALSE
+IMG_9223.JPG,New Hampshire,8/2/2025,,FALSE
 IMG_9237.JPG,New Hampshire,8/3/2025,Canada Jay eyeing my snacks!,FALSE
 IMG_9243.JPG,New Hampshire,8/4/2025,Carter Dome,FALSE
 IMG_9253.JPG,New Hampshire,8/5/2025,On top of Mt. Madison -- absolutely no view but that's ok.,FALSE
@@ -167,7 +167,7 @@ IMG_9762.JPG,Pennsylvania,9/22/2025,,FALSE
 IMG_9766.JPG,Pennsylvania,9/22/2025,,FALSE
 IMG_9776.JPG,Pennsylvania,9/23/2025,,FALSE
 IMG_9783.JPG,Pennsylvania,9/24/2025,Strange writings under a bridge.,FALSE
-IMG_9786.JPG,Pennsylvania,9/24/2025,"The crew outside of Port Clinton, PA",FALSE
+IMG_9786.JPG,Pennsylvania,9/24/2025,"Outside of Port Clinton, PA",FALSE
 IMG_9797.JPG,Pennsylvania,9/25/2025,,FALSE
 IMG_9799.JPG,Pennsylvania,9/25/2025,At Shower Steps lookout,FALSE
 IMG_9806.JPG,Pennsylvania,9/25/2025,1000 miles! In the pouring rain!,FALSE
@@ -285,14 +285,14 @@ IMG_0474.HEIC,North Carolina / Tennessee,12/5/2025,"Lunch at Nantahala, where I 
 IMG_0484.HEIC,North Carolina / Tennessee,12/6/2025,,FALSE
 IMG_0656.JPG,North Carolina / Tennessee,12/6/2025,"At a Christmas market in Franklin, NC with the trail fam.",FALSE
 IMG_0492.HEIC,North Carolina / Tennessee,12/6/2025,,FALSE
-123_1.jpeg,North Carolina / Tennessee,12/7/2025,Bleubs sending us off to our final week of hiking.,FALSE
+123_1.jpeg,North Carolina / Tennessee,12/7/2025,Bluebs sending us off to our final week of hiking.,FALSE
 IMG_0498.HEIC,North Carolina / Tennessee,12/7/2025,100 miles? Easy.,FALSE
 IMG_0510.HEIC,North Carolina / Tennessee,12/8/2025,,FALSE
 IMG_0660.JPG,Georgia,12/8/2025,The crew!,FALSE
 IMG_0515.HEIC,Georgia,12/8/2025,"The final state, at long last.",FALSE
 IMG_0544.HEIC,Georgia,12/9/2025,,FALSE
 IMG_0548.HEIC,Georgia,12/9/2025,,FALSE
-IMG_0550.MOV,Georgia,12/9/2025,"Trail magic courtest of Two Clicks! Practically unheard of for southbound hikers, especially in December.",FALSE
+IMG_0550.MOV,Georgia,12/9/2025,"Trail magic courtesy of Two Clicks! Practically unheard of for southbound hikers, especially in December.",FALSE
 IMG_0566.HEIC,Georgia,12/11/2025,,FALSE
 IMG_0567.HEIC,Georgia,12/11/2025,,FALSE
 IMG_0575.HEIC,Georgia,12/11/2025,,FALSE
@@ -303,4 +303,4 @@ IMG_0615.HEIC,Georgia,12/12/2025,,FALSE
 Screenshot 2025-12-20 at 7.42.33 AM.jpeg,Georgia,12/12/2025,Celebratory dinner with these dear friends.,FALSE
 IMG_0626.HEIC,Georgia,12/13/2025,Reunited <3,FALSE
 IMG_0628.HEIC,Georgia,12/13/2025,,FALSE
-IMG_0635.HEIC,Georgia,12/13/2025,Cosplaying a civilian at Amicalola Falls.,FALSE
+IMG_0635.HEIC,Georgia,12/13/2025,,FALSE
